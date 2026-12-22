@@ -1,0 +1,65 @@
+
+.stock-index {
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+}
+
+.stock-index h2 {
+  margin: 0 0 20px;
+  font-size: 24px;
+  color: #222222;
+}
+
+.stock-index-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stock-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.stock-name {
+  font-weight: 600;
+  color: #333333;
+}
+
+.stock-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.stock-change {
+  font-weight: 600;
+}
+
+.stock-change.positive {
+  color: #16803c;
+}
+
+@media (max-width: 600px) {
+  .stock-item {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  .stock-value {
+    text-align: right;
+  }
+
+  .stock-change {
+    grid-column: 2;
+    text-align: right;
+  }
+}
