@@ -1,0 +1,151 @@
+
+.broking-pricing {
+  background: #f5f8fc;
+}
+
+.pricing-container {
+  max-width: 1280px;
+  margin: auto;
+  padding: 70px 40px;
+}
+
+.pricing-heading {
+  max-width: 700px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.pricing-eyebrow {
+  color: #ed1c24;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.pricing-heading h2 {
+  color: #003b70;
+  font-size: 36px;
+  line-height: 1.25;
+}
+
+.pricing-heading > p:last-child {
+  color: #666;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pricing-card {
+  position: relative;
+  padding: 32px 26px;
+  border: 1px solid #e2e8ef;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.pricing-card.featured {
+  border: 2px solid #ed1c24;
+}
+
+.pricing-tag {
+  position: absolute;
+  top: -13px;
+  right: 20px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #ed1c24;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pricing-card h3 {
+  color: #003b70;
+  font-size: 22px;
+}
+
+.pricing-description,
+.pricing-unit {
+  color: #666;
+  line-height: 1.6;
+}
+
+.pricing-amount {
+  margin-top: 24px;
+  color: #003b70;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.pricing-unit {
+  min-height: 48px;
+  font-size: 12px;
+}
+
+.pricing-card ul {
+  padding: 20px 0;
+  border-top: 1px solid #eee;
+  list-style: none;
+}
+
+.pricing-card li {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+  color: #444;
+  font-size: 14px;
+}
+
+.pricing-card li span {
+  color: #16965b;
+  font-weight: 700;
+}
+
+.pricing-button {
+  display: block;
+  padding: 13px 18px;
+  border-radius: 4px;
+  background: #003b70;
+  color: #fff !important;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.pricing-card.featured .pricing-button {
+  background: #ed1c24;
+}
+
+.pricing-disclaimer {
+  margin-top: 25px;
+  color: #777;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .pricing-container {
+    padding: 55px 24px;
+  }
+
+  .pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .pricing-container {
+    padding: 40px 20px;
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-heading h2 {
+    font-size: 27px;
+  }
+}

@@ -1,0 +1,96 @@
+
+.broking-indices {
+  background: #fff;
+}
+
+.indices-container {
+  max-width: 1280px;
+  margin: auto;
+  padding: 65px 40px;
+}
+
+.indices-heading {
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.indices-eyebrow {
+  color: #ed1c24;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.indices-heading h2 {
+  color: #003b70;
+  font-size: 34px;
+}
+
+.indices-heading > p:last-child {
+  color: #666;
+}
+
+.indices-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.index-card {
+  padding: 25px 20px;
+  border: 1px solid #e5eaf0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(0 40 80 / 5%);
+}
+
+.index-card h3 {
+  color: #555;
+  font-size: 15px;
+}
+
+.index-value {
+  margin: 20px 0 10px;
+  color: #003b70;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.index-change {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.index-change.positive {
+  color: #15965b;
+}
+
+.index-change.negative {
+  color: #d52b35;
+}
+
+.index-label {
+  margin-top: 16px;
+  color: #888;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .indices-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .indices-container {
+    padding: 40px 20px;
+  }
+
+  .indices-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .indices-heading h2 {
+    font-size: 27px;
+  }
+}

@@ -1,0 +1,107 @@
+
+.broking-mutual-funds {
+  background: #fff;
+}
+
+.mutual-container {
+  max-width: 1280px;
+  margin: auto;
+  padding: 70px 40px;
+}
+
+.mutual-content {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.mutual-eyebrow {
+  color: #ed1c24;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.mutual-text h2 {
+  color: #003b70;
+  font-size: 38px;
+  line-height: 1.25;
+}
+
+.mutual-text > p:not(.mutual-eyebrow) {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.mutual-main-button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 14px 22px;
+  border-radius: 4px;
+  background: #ed1c24;
+  color: #fff !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mutual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.mutual-card {
+  padding: 25px;
+  border: 1px solid #e4eaf0;
+  border-radius: 9px;
+  background: #f9fbfd;
+}
+
+.mutual-icon {
+  font-size: 28px;
+}
+
+.mutual-card h3 {
+  color: #003b70;
+  font-size: 19px;
+}
+
+.mutual-card p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.mutual-card a {
+  color: #ed1c24 !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .mutual-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .mutual-text h2 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mutual-container {
+    padding: 40px 20px;
+  }
+
+  .mutual-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mutual-text h2 {
+    font-size: 27px;
+  }
+}
