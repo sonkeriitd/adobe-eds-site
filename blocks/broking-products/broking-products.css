@@ -1,0 +1,135 @@
+
+/* Products section */
+.broking-products {
+  width: 100%;
+  background: #fff;
+}
+
+.broking-products-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 70px 40px;
+  box-sizing: border-box;
+}
+
+/* Section heading */
+.broking-products-heading {
+  max-width: 700px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.products-eyebrow {
+  margin-bottom: 12px;
+  color: #ed1c24;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.broking-products-heading h2 {
+  margin: 0 0 16px;
+  color: #003b70;
+  font-size: 36px;
+  line-height: 1.25;
+}
+
+.broking-products-heading > p:last-child {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Product grid */
+.broking-products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Product card */
+.broking-product-card {
+  padding: 10px 26px;
+  border: 1px solid #e6ebf0;
+  border-radius: 10px;
+  background: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.broking-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 28px rgb(0 40 80 / 10%);
+}
+
+.product-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background: #edf4fb;
+  font-size: 27px;
+}
+
+.broking-product-card h3 {
+  margin: 0 0 12px;
+  color: #003b70;
+  font-size: 21px;
+}
+
+.broking-product-card p {
+  min-height: 52px;
+  margin: 0 0 20px;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.broking-product-card a {
+  color: #ed1c24 !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.broking-product-card a:hover {
+  text-decoration: underline;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .broking-products-container {
+    padding: 55px 24px;
+  }
+
+  .broking-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .broking-products-heading h2 {
+    font-size: 30px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .broking-products-container {
+    padding: 40px 20px;
+  }
+
+  .broking-products-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .broking-products-heading h2 {
+    font-size: 26px;
+  }
+
+  .broking-product-card {
+    padding: 24px 20px;
+  }
+}
