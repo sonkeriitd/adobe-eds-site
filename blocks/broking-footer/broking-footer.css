@@ -1,66 +1,73 @@
-
-/* Main footer */
+/* Footer main wrapper */
 .broking-footer {
   width: 100%;
-  background: #082b4c;
+  background: #072e50;
   color: #fff;
 }
 
 .broking-footer-container {
+  width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 60px 40px 0;
+  padding: 56px 48px 0;
   box-sizing: border-box;
 }
 
-/* Brand and navigation */
+/* Main footer layout */
 .broking-footer-main {
   display: grid;
-  grid-template-columns: 250px 1fr;
+  grid-template-columns: 220px minmax(0, 1fr);
   gap: 55px;
-  padding-bottom: 50px;
+  padding-bottom: 45px;
 }
 
+/* Brand */
 .footer-logo {
   display: inline-flex;
-  gap: 6px;
-  color: #fff !important;
-  font-size: 26px;
+  align-items: center;
+  gap: 5px;
+  font-size: 25px;
   font-weight: 800;
+  letter-spacing: -1px;
   text-decoration: none;
 }
 
-.footer-logo span {
-  color: #f0444b;
+.footer-logo-bajaj {
+  color: #fff;
+}
+
+.footer-logo-broking {
+  color: #ed1c24;
 }
 
 .broking-footer-brand > p {
-  max-width: 250px;
-  margin: 20px 0;
-  color: #c4d1dd;
-  font-size: 14px;
+  max-width: 230px;
+  margin: 18px 0 24px;
+  color: #c5d3df;
+  font-size: 13px;
   line-height: 1.8;
 }
 
-/* Social media */
+/* Social links */
 .footer-social {
   display: flex;
-  gap: 10px;
-  margin-top: 25px;
+  flex-wrap: wrap;
+  gap: 9px;
 }
 
 .footer-social a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 34px;
   height: 34px;
-  border: 1px solid #58738a;
+  border: 1px solid #668097;
   border-radius: 50%;
   color: #fff !important;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
+  transition: all 0.2s ease;
 }
 
 .footer-social a:hover {
@@ -68,17 +75,17 @@
   border-color: #ed1c24;
 }
 
-/* Footer link columns */
+/* Link columns */
 .broking-footer-links {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 35px 25px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 38px 28px;
 }
 
 .footer-column h3 {
-  margin: 0 0 20px;
+  margin: 0 0 19px;
   color: #fff;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -89,14 +96,15 @@
 }
 
 .footer-column li {
-  margin-bottom: 12px;
+  margin-bottom: 11px;
 }
 
 .footer-column a {
-  color: #c4d1dd !important;
-  font-size: 13px;
-  line-height: 1.5;
+  color: #c5d3df !important;
+  font-size: 12px;
+  line-height: 1.6;
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .footer-column a:hover {
@@ -104,11 +112,39 @@
   text-decoration: underline;
 }
 
-/* Contact section */
+/* Popular stocks */
+.broking-footer-popular {
+  padding: 28px 0;
+  border-top: 1px solid #34536e;
+  border-bottom: 1px solid #34536e;
+}
+
+.broking-footer-popular h3 {
+  margin: 0 0 18px;
+  color: #fff;
+  font-size: 16px;
+}
+
+.footer-popular-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+.footer-popular-links a {
+  color: #c5d3df !important;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.footer-popular-links a:hover {
+  color: #fff !important;
+}
+
+/* Contact */
 .broking-footer-contact {
   padding: 35px 0;
-  border-top: 1px solid #35516a;
-  border-bottom: 1px solid #35516a;
+  border-bottom: 1px solid #34536e;
 }
 
 .footer-contact-heading {
@@ -120,32 +156,36 @@
 .broking-footer-disclaimer h3 {
   margin: 0 0 10px;
   color: #fff;
-  font-size: 18px;
+  font-size: 17px;
+  font-weight: 700;
 }
 
 .footer-contact-heading p {
-  color: #c4d1dd;
+  margin: 0;
+  color: #c5d3df;
   font-size: 13px;
 }
 
 .footer-contact-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 30px;
+  gap: 28px;
 }
 
 .footer-contact-grid h4 {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   color: #fff;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .footer-contact-grid p,
 .footer-contact-grid a {
-  color: #c4d1dd !important;
+  margin: 0;
+  color: #c5d3df !important;
   font-size: 12px;
   line-height: 1.8;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .footer-contact-grid a:hover {
@@ -154,24 +194,25 @@
 
 /* Regulatory information */
 .broking-footer-regulatory {
-  padding: 30px 0 20px;
-  border-bottom: 1px solid #35516a;
+  padding: 28px 0 20px;
+  border-bottom: 1px solid #34536e;
 }
 
 .broking-footer-regulatory p,
 .broking-footer-disclaimer p {
-  color: #b8c8d6;
-  font-size: 12px;
+  margin: 0 0 12px;
+  color: #b9c9d7;
+  font-size: 11px;
   line-height: 1.9;
 }
 
 /* Disclaimer */
 .broking-footer-disclaimer {
-  padding: 25px 0;
-  border-bottom: 1px solid #35516a;
+  padding: 24px 0;
+  border-bottom: 1px solid #34536e;
 }
 
-/* Bottom footer */
+/* Bottom bar */
 .broking-footer-bottom {
   display: flex;
   align-items: center;
@@ -182,8 +223,8 @@
 
 .broking-footer-bottom p {
   margin: 0;
-  color: #c4d1dd;
-  font-size: 12px;
+  color: #c5d3df;
+  font-size: 11px;
 }
 
 .broking-footer-bottom div {
@@ -193,8 +234,8 @@
 }
 
 .broking-footer-bottom a {
-  color: #c4d1dd !important;
-  font-size: 12px;
+  color: #c5d3df !important;
+  font-size: 11px;
   text-decoration: none;
 }
 
@@ -203,14 +244,23 @@
 }
 
 /* Tablet */
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
+  .broking-footer-container {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
   .broking-footer-main {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 38px;
   }
 
   .broking-footer-brand > p {
     max-width: 450px;
+  }
+
+  .broking-footer-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .footer-contact-grid {
@@ -221,20 +271,33 @@
 /* Mobile */
 @media (max-width: 600px) {
   .broking-footer-container {
-    padding: 40px 20px 0;
+    padding: 38px 20px 0;
+  }
+
+  .broking-footer-main {
+    gap: 32px;
+    padding-bottom: 35px;
   }
 
   .broking-footer-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px 18px;
+    gap: 28px 16px;
   }
 
   .footer-column h3 {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .footer-column a {
-    font-size: 12px;
+    font-size: 11px;
+  }
+
+  .broking-footer-popular {
+    padding: 24px 0;
+  }
+
+  .footer-popular-links {
+    gap: 12px 18px;
   }
 
   .footer-contact-grid {
@@ -245,6 +308,7 @@
   .broking-footer-bottom {
     align-items: flex-start;
     flex-direction: column;
+    gap: 14px;
   }
 
   .broking-footer-bottom div {
