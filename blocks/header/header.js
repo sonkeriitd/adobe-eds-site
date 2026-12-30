@@ -1,16 +1,49 @@
+const navigation = [
+  {
+    label: 'Products',
+    href: '#products',
+    children: [
+      ['Stocks', '#stocks'],
+      ['Futures & Options', '#futures-options'],
+      ['IPO', '#ipo'],
+      ['Pay Later (MTF)', '#mtf'],
+      ['Mutual Funds', '#mutual-funds'],
+      ['Commodities', '#commodities'],
+      ['ESOP Funding', '#esop-funding'],
+      ['Algo Trading', '#algo-trading'],
+    ],
+  },
+  {
+    label: 'Pricing',
+    href: '/pricing',
+  },
+  {
+    label: 'Tools',
+    href: '#tools',
+    children: [
+      ['Brokerage Calculator', '#brokerage-calculator'],
+      ['Margin Calculator', '#margin-calculator'],
+      ['MTF Calculator', '#mtf-calculator'],
+    ],
+  },
+  {
+    label: 'Knowledge Centre',
+    href: '/learn',
+  },
+];
 
 export default function decorate(block) {
   block.innerHTML = `
     <div class="broking-header">
-
       <a class="broking-logo" href="/" aria-label="Bajaj Broking Home">
-        BAJAJ <span>BROKING</span>
+        <span class="logo-bajaj">BAJAJ</span>
+        <span class="logo-broking">BROKING</span>
       </a>
 
       <button
         class="menu-toggle"
         type="button"
-        aria-label="Toggle navigation"
+        aria-label="Open navigation"
         aria-expanded="false">
         <span></span>
         <span></span>
@@ -18,19 +51,34 @@ export default function decorate(block) {
       </button>
 
       <nav class="broking-nav" aria-label="Main navigation">
-        <a href="#products">Products</a>
-        <a href="#investments">Investments</a>
-        <a href="#tools">Tools</a>
-        <a href="#learn">Knowledge Centre</a>
+        ${navigation.map((item) => `
+          <div class="nav-item ${item.children ? 'has-dropdown' : ''}">
+            <a href="${item.href}" class="nav-link">
+              ${item.label}
+              ${item.children ? '<span class="nav-chevron" aria-hidden="true">⌄</span>' : ''}
+            </a>
+            ${item.children ? `
+              <button
+                class="dropdown-toggle"
+                type="button"
+                aria-label="Toggle ${item.label} submenu"
+                aria-expanded="false">⌄</button>
+              <div class="nav-dropdown">
+                ${item.children.map(([label, href]) => `
+                  <a href="${href}">${label}</a>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `).join('')}
       </nav>
 
       <div class="broking-actions">
         <a class="login-link" href="#login">Login</a>
-        <a class="account-button" href="#open-account">
+        <a class="account-button" href="/open-demat-account">
           Open Account
         </a>
       </div>
-
     </div>
   `;
 
@@ -38,9 +86,18 @@ export default function decorate(block) {
   const nav = block.querySelector('.broking-nav');
 
   toggle.addEventListener('click', () => {
-    const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    toggle.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
+    nav.classList.toggle('is-open', !expanded);
+    block.querySelector('.broking-header').classList.toggle('menu-open', !expanded);
+  });
 
-    toggle.setAttribute('aria-expanded', String(!isExpanded));
-    nav.classList.toggle('is-open', !isExpanded);
+  block.querySelectorAll('.dropdown-toggle').forEach((button) => {
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      button.closest('.nav-item').classList.toggle('dropdown-open', !expanded);
+    });
   });
 }

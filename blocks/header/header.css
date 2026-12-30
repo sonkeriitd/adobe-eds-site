@@ -1,15 +1,17 @@
-
-/* Header wrapper */
+/* Header */
 header .broking-header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
   width: 100%;
-  max-width: 1280px;
+  max-width: 1440px;
+  min-height: 82px;
   margin: 0 auto;
-  padding: 16px 24px;
+  padding: 0 48px;
   box-sizing: border-box;
+  gap: 32px;
+  background: #fff;
 }
 
 /* Logo */
@@ -17,14 +19,19 @@ header .broking-header {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #003b70;
-  font-size: 24px;
-  font-weight: 800;
+  flex-shrink: 0;
   text-decoration: none;
   white-space: nowrap;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
 }
 
-.broking-logo span {
+.logo-bajaj {
+  color: #003b70;
+}
+
+.logo-broking {
   color: #ed1c24;
 }
 
@@ -32,80 +39,173 @@ header .broking-header {
 .broking-nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  justify-content: center;
+  gap: 30px;
+  height: 100%;
 }
 
-.broking-nav a {
-  color: #222;
-  font-size: 15px;
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 82px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #263746;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
-.broking-nav a:hover {
+.nav-link:hover,
+.nav-item.dropdown-open > .nav-link {
   color: #ed1c24;
 }
 
-/* Login and account actions */
+.nav-chevron {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Dropdown */
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% - 5px);
+  left: -18px;
+  z-index: 100;
+  display: none;
+  min-width: 225px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #e8edf2;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 35, 70, 0.12);
+}
+
+.nav-item:hover .nav-dropdown,
+.nav-item:focus-within .nav-dropdown,
+.nav-item.dropdown-open .nav-dropdown {
+  display: block;
+}
+
+.nav-dropdown a {
+  display: block;
+  padding: 11px 12px;
+  color: #263746;
+  font-size: 13px;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.nav-dropdown a:hover {
+  color: #ed1c24;
+  background: #f5f8fb;
+}
+
+.dropdown-toggle {
+  display: none;
+}
+
+/* Header actions */
 .broking-actions {
   display: flex;
   align-items: center;
-  gap: 20px;
+  flex-shrink: 0;
+  gap: 22px;
 }
 
 .login-link {
   color: #003b70;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: none;
 }
 
+.login-link:hover {
+  color: #ed1c24;
+}
+
 .account-button {
-  display: inline-block;
-  padding: 12px 20px;
-  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 5px;
   background: #ed1c24;
-  color: #fff;
+  color: #fff !important;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition: background 0.2s ease;
 }
 
 .account-button:hover {
   background: #c9151c;
-  color: #fff;
+  color: #fff !important;
 }
 
-/* Mobile menu button */
+/* Mobile menu */
 .menu-toggle {
   display: none;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
+  flex-direction: column;
   gap: 5px;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   padding: 8px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  border: 1px solid #e0e5ea;
+  border-radius: 5px;
   background: #fff;
   cursor: pointer;
 }
 
 .menu-toggle span {
   display: block;
-  width: 22px;
+  width: 21px;
   height: 2px;
   background: #003b70;
 }
 
-/* Tablet and mobile */
+/* Tablet */
+@media (max-width: 1100px) {
+  header .broking-header {
+    padding: 0 24px;
+    gap: 20px;
+  }
+
+  .broking-nav {
+    gap: 18px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+  }
+
+  .broking-actions {
+    gap: 14px;
+  }
+}
+
+/* Mobile navigation */
 @media (max-width: 900px) {
   header .broking-header {
+    min-height: 72px;
     flex-wrap: wrap;
-    gap: 16px;
-    padding: 14px 20px;
+    padding: 12px 20px;
+    gap: 12px;
+  }
+
+  .broking-logo {
+    font-size: 22px;
   }
 
   .menu-toggle {
@@ -115,39 +215,82 @@ header .broking-header {
 
   .broking-nav {
     display: none;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
     order: 3;
+    align-items: stretch;
+    flex-direction: column;
     width: 100%;
-    padding: 10px 0;
-    border-top: 1px solid #eee;
+    height: auto;
+    gap: 0;
+    padding: 8px 0;
+    border-top: 1px solid #edf0f3;
   }
 
   .broking-nav.is-open {
     display: flex;
   }
 
-  .broking-nav a {
+  .nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 46px;
+    border-bottom: 1px solid #f0f2f4;
+  }
+
+  .nav-link {
+    flex: 1;
+    padding: 13px 4px;
+    font-size: 14px;
+  }
+
+  .nav-chevron {
+    display: none;
+  }
+
+  .dropdown-toggle {
+    display: block;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    background: transparent;
+    color: #003b70;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .nav-dropdown {
+    position: static;
+    display: none;
     width: 100%;
-    padding: 12px 0;
+    min-width: 0;
+    padding: 4px 10px 12px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .nav-item.dropdown-open .nav-dropdown {
+    display: block;
   }
 
   .broking-actions {
     display: none;
     order: 4;
     width: 100%;
-    padding: 10px 0;
+    padding: 12px 0 4px;
+    border-top: 1px solid #edf0f3;
   }
 
-  .broking-nav.is-open + .broking-actions {
+  .broking-header.menu-open .broking-actions {
     display: flex;
   }
 }
 
 @media (max-width: 480px) {
   header .broking-header {
-    padding: 12px 16px;
+    padding: 10px 16px;
   }
 
   .broking-logo {
@@ -155,16 +298,11 @@ header .broking-header {
   }
 
   .broking-actions {
-    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .account-button {
+    min-height: 42px;
+    padding: 0 16px;
   }
 }
-
-/* Fix account button text color */
-header .broking-actions .account-button {
-  color: #fff;
-}
-
-header .broking-actions .account-button:hover {
-  color: #fff;
-}
-

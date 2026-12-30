@@ -1,4 +1,3 @@
-
 const footerGroups = [
   {
     title: 'Products',
@@ -25,6 +24,9 @@ const footerGroups = [
       'Compound Interest Calculator',
       'Fixed Deposit Calculator',
       'NPS Calculator',
+      'PPF Calculator',
+      'Gratuity Calculator',
+      'SWP Calculator',
     ],
   },
   {
@@ -48,6 +50,8 @@ const footerGroups = [
       'Terms and Conditions',
       'Downloads',
       'Regulatory Updates',
+      'CDSL E-Voting',
+      'NSDL E-Voting',
     ],
   },
   {
@@ -63,26 +67,64 @@ const footerGroups = [
   {
     title: 'Corporate',
     links: [
+      'Bajaj Finserv Ltd',
+      'Bajaj Finance Ltd',
+      'Bajaj Housing Finance Ltd',
+      'Bajaj Finserv Direct Ltd',
+      'Bajaj Life Insurance',
+      'Bajaj General Insurance',
+      'Bajaj Finserv Asset Management Ltd',
+    ],
+  },
+  {
+    title: 'Discover',
+    links: [
       'About Bajaj Broking',
       'Board of Directors',
       'Contact Us',
       'Careers',
-      'Bajaj Finserv',
-      'Bajaj Finance',
     ],
   },
+];
+
+const popularStocks = [
+  'Reliance Industries Share Price',
+  'Tata Steel Share Price',
+  'Adani Power Share Price',
+  'HDFC Bank Share Price',
+  'Infosys Share Price',
 ];
 
 const corporateDetails = [
   {
     title: 'Corporate Office',
-    content: 'Bajaj Financial Securities Limited, 1st Floor, Mantri IT Park, Tower B, Unit No. 9 & 10, Viman Nagar, Pune - 411014, Maharashtra, India.',
+    content: 'Bajaj Financial Securities Limited, 1st Floor, Mantri IT Park, Tower B, Unit No. 9 & 10, Viman Nagar, Pune, Maharashtra 411014.',
   },
   {
     title: 'Registered Office',
-    content: 'Bajaj Financial Securities Limited, 4th Floor, Bajaj Finserv House, Viman Nagar, Pune - 411014, Maharashtra, India.',
+    content: 'Bajaj Financial Securities Limited, 4th Floor, Bajaj Finserv House, Off Pune–Ahmednagar Road, Viman Nagar, Pune 411014, Maharashtra.',
   },
 ];
+
+const linkTargets = {
+  Pricing: '/pricing',
+  'Knowledge Centre': '/learn',
+  Blogs: '/blog',
+  'About Bajaj Broking': '/about-us',
+  'Contact Us': '/contact-us',
+};
+
+function getLink(label) {
+  return linkTargets[label] || '#';
+}
+
+function renderLinks(links) {
+  return links.map((label) => `
+    <li>
+      <a href="${getLink(label)}">${label}</a>
+    </li>
+  `).join('');
+}
 
 export default function decorate(block) {
   block.innerHTML = `
@@ -91,13 +133,14 @@ export default function decorate(block) {
       <div class="broking-footer-main">
 
         <div class="broking-footer-brand">
-          <a href="/" class="footer-logo">
-            BAJAJ <span>BROKING</span>
+          <a href="/" class="footer-logo" aria-label="Bajaj Broking Home">
+            <span class="footer-logo-bajaj">BAJAJ</span>
+            <span class="footer-logo-broking">BROKING</span>
           </a>
 
           <p>
             Explore investment opportunities and manage your financial
-            journey with a range of trading and investment solutions.
+            journey with Bajaj Broking's trading and investment solutions.
           </p>
 
           <div class="footer-social">
@@ -123,21 +166,23 @@ export default function decorate(block) {
           ${footerGroups.map((group) => `
             <div class="footer-column">
               <h3>${group.title}</h3>
-              <ul>
-                ${group.links.map((link) => `
-                  <li>
-                    <a href="#">${link}</a>
-                  </li>
-                `).join('')}
-              </ul>
+              <ul>${renderLinks(group.links)}</ul>
             </div>
           `).join('')}
         </div>
 
       </div>
 
-      <div class="broking-footer-contact">
+      <div class="broking-footer-popular">
+        <h3>Popular Stocks</h3>
+        <div class="footer-popular-links">
+          ${popularStocks.map((stock) => `
+            <a href="#">${stock}</a>
+          `).join('')}
+        </div>
+      </div>
 
+      <div class="broking-footer-contact">
         <div class="footer-contact-heading">
           <h3>Get in Touch</h3>
           <p>We're here to help you with your investment journey.</p>
@@ -163,25 +208,16 @@ export default function decorate(block) {
             </div>
           `).join('')}
         </div>
-
       </div>
 
       <div class="broking-footer-regulatory">
         <h3>Regulatory Information</h3>
-
         <p>
           Bajaj Financial Securities Limited is a SEBI-registered stockbroker.
-          SEBI Registration No. (Trading): INZ000218931.
-          BSE Member ID: 6706. NSE Member ID: 90177.
-          DP Registration No.: IN-DP-418-2019.
-          CDSL DP No.: 12088600. NSDL DP No.: IN304300.
-          AMFI Registration No.: ARN-163403.
-          SEBI Research Analyst Registration No.: INH000010043.
+          Please refer to the official regulatory disclosures for current
+          registration numbers, exchange memberships and depository details.
         </p>
-
-        <p>
-          CIN: U67120PN2010PLC136026.
-        </p>
+        <p>CIN: U67120PN2010PLC136026.</p>
       </div>
 
       <div class="broking-footer-disclaimer">
