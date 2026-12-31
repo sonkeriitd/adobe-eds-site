@@ -1,0 +1,20 @@
+{
+  "copyMode": [
+    {
+      "mimeType": "image/*",
+      "value": "reference"
+    },
+    {
+      "mimeType": "application/pdf",
+      "value": "reference"
+    },
+    {
+      "mimeType": "application/msword",
+      "value": "reference"
+    },
+    {
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "value": "reference"
+    }
+  ]
+}
